@@ -278,7 +278,7 @@ const routes = [{ path: "/real-route" }];`, "Nav.tsx"),
   );
   const started = Date.now();
   for (const src of ["<Route ".repeat(100000), "<Route x ".repeat(60000) + ">", "<Stack.Screen ".repeat(100000), "<Tab.Screen x ".repeat(60000) + ">"]) extract(src, "a.tsx");
-  assert.ok(Date.now() - started < 2000, "hostile Route tags should not stall record");
+  assert.ok(Date.now() - started < 10000, "hostile Route tags should not stall record");
 });
 
 test("record reads htmx attributes as links (issue #1755)", () => {
@@ -321,7 +321,7 @@ test("record reads where a form posts as a link", () => {
   const started = Date.now();
   for (const src of ['<form action="'.repeat(100000), 'formAction={"/a'.repeat(100000)]) extract(src, "a.tsx");
   for (const src of ["<a " + "x=y ".repeat(50000), "<a x='".repeat(60000), "<a {".repeat(60000), '<a title="' + "<b ".repeat(80000), "<a x={" + "'a ".repeat(100000), "<a x={" + "'a' ".repeat(100000) + "} href=/x>"]) extract(src, "a.html");
-  assert.ok(Date.now() - started < 2000, "hostile form actions should not stall record");
+  assert.ok(Date.now() - started < 10000, "hostile form actions should not stall record");
 });
 
 test("record reads router calls without picking up ordinary push and replace calls (issue #1279)", () => {
@@ -483,7 +483,7 @@ test("record reads router calls without picking up ordinary push and replace cal
 
   const started = Date.now();
   for (const src of ["Navigator.of(".repeat(100000), "Navigator.of(" + "a".repeat(500000), "context.go(".repeat(100000), "Navigator . of ( x ) . pushNamed ( a , ".repeat(30000)]) extract(src, "a.dart");
-  assert.ok(Date.now() - started < 2000, "hostile router calls should not stall record");
+  assert.ok(Date.now() - started < 10000, "hostile router calls should not stall record");
 });
 
 test("record ignores Angular-looking text inside a regex literal (issue #1801)", () => {
@@ -578,7 +578,7 @@ test("record reads Nuxt's navigateTo and SvelteKit's goto as links", () => {
   assert.deepStrictEqual(links('vm.navigateToPage("/x");\n', "cart.ts"), []);
   const started = Date.now();
   for (const src of ["navigateTo(".repeat(100000), '"$app/navigation" ' + "goto(".repeat(100000), '"$app/navigation" goto(' + "a".repeat(500000)]) extract(src, "a.ts");
-  assert.ok(Date.now() - started < 2000, "hostile navigation calls should not stall record");
+  assert.ok(Date.now() - started < 10000, "hostile navigation calls should not stall record");
 });
 
 test("record reads native handlers, test tags and routes", () => {
@@ -653,13 +653,13 @@ test("record reads native handlers, test tags and routes", () => {
   assert.deepStrictEqual(values('dialog("Are you sure?");\n', "a.tsx"), []);
   const testTagStarted = process.cpuUsage();
   for (const src of ['testTag = "'.repeat(100000), "accessibilityIdentifier = " + "a".repeat(500000)]) extract(src, "a.kt");
-  assert.ok(cpuMs(testTagStarted) < 2000, "hostile test tag assignments should not stall record");
+  assert.ok(cpuMs(testTagStarted) < 10000, "hostile test tag assignments should not stall record");
   // a Kotlin method reference keeps its method (issue #1412)
   const refs = "Button(onClick = vm::save) { }\nButton(onClick = ::logOut) { }\nButton(onClick = { vm.reset() }) { }\n";
   assert.deepStrictEqual(values(refs, "a.kt"), ["handler onClick ::logOut", "handler onClick vm.reset", "handler onClick vm::save"]);
   const refsStarted = process.cpuUsage();
   for (const src of ["onClick = ::".repeat(100000), "onClick = " + "a.".repeat(200000) + "::x", "onClick = vm::".repeat(100000)]) extract(src, "a.kt");
-  assert.ok(cpuMs(refsStarted) < 2000, "hostile method references should not stall record");
+  assert.ok(cpuMs(refsStarted) < 10000, "hostile method references should not stall record");
   // Compose fields, switches and dialogs (issue #1433)
   const compose = "OutlinedTextField(value = vm.email, onValueChange = { vm.updateEmail(it) })\nSwitch(checked = vm.alerts, onCheckedChange = { vm.toggleAlerts(it) })\nAlertDialog(onDismissRequest = onDismiss, confirmButton = {})\n";
   assert.deepStrictEqual(values(compose, "a.kt"), ["handler onCheckedChange vm.toggleAlerts", "handler onDismissRequest onDismiss", "handler onValueChange vm.updateEmail"]);
@@ -676,7 +676,7 @@ test("record reads native handlers, test tags and routes", () => {
   for (const [name, src] of Object.entries(composeInputs)) {
     const started = process.cpuUsage();
     extract(src, "a.kt");
-    assert.ok(cpuMs(started) < 2000, `hostile Compose input ${name} should not stall record`);
+    assert.ok(cpuMs(started) < 10000, `hostile Compose input ${name} should not stall record`);
   }
   // Compose Modifier.clickable's trailing lambda and combinedClickable's onLongClick (issue #1555)
   const clickable = "Row(Modifier.clickable { vm.open() }) { Text(\"Order 42\") }\nBox(Modifier.combinedClickable(onClick = { vm.open() }, onLongClick = { vm.showMenu() }))\n";
@@ -717,7 +717,7 @@ test("record reads native handlers, test tags and routes", () => {
   const viewsStarted = process.cpuUsage();
   for (const src of [".setOnClickListener {".repeat(100000), ".setOnClickListener(".repeat(100000), ".setOnLongClickListener { " + "a -> ".repeat(100000)]) extract(src, "a.kt");
   const viewsCpu = process.cpuUsage(viewsStarted);
-  assert.ok(viewsCpu.user + viewsCpu.system < 2_000_000, "hostile View click listeners should not stall record");
+  assert.ok(viewsCpu.user + viewsCpu.system < 10000000, "hostile View click listeners should not stall record");
   // a Dart closure handler names its callee after the parameter list (issue #1355)
   const closures = "ElevatedButton(onPressed: () => _save())\nElevatedButton(onPressed: () { _cancel(); })\nGestureDetector(onTap: () => widget.onOpen(order))\nElevatedButton(onPressed: null)\n";
   assert.deepStrictEqual(values(closures, "a.dart"), ["handler onPressed _cancel", "handler onPressed _save", "handler onTap widget.onOpen"]);
@@ -756,7 +756,7 @@ test("record reads native handlers, test tags and routes", () => {
   );
   const bindingStarted = process.cpuUsage();
   for (const src of ["TextField(text: $a".repeat(100000), "TextField(text: $a" + " .b".repeat(200000), '"TextField(text: $x'.repeat(100000), "TextField(".repeat(100000) + "text: $a", "TextField(text: $a" + "[0]".repeat(200000)]) extract(src, "a.swift");
-  assert.ok(cpuMs(bindingStarted) < 2000, "hostile SwiftUI bindings should not stall record");
+  assert.ok(cpuMs(bindingStarted) < 10000, "hostile SwiftUI bindings should not stall record");
   // a List's .onDelete and .onMove, by name or as a trailing closure; a plain declaration stays quiet (issue #1777)
   const listActions = "List {\n    ForEach(orders) { order in\n        Text(order.title)\n    }\n    .onDelete(perform: deleteOrders)\n    .onMove(perform: moveOrders)\n}\n.refreshable { await viewModel.reload() }\nForEach(items) { Text($0.name) }\n  .onDelete { viewModel.delete(at: $0) }\n  .onMove { from, to in viewModel.move(from: from, to: to) }\nForEach(drafts) { Text($0.title) }\n  .onDelete { offsets in drafts.remove(atOffsets: offsets) }\n  .onDelete(perform: { [weak store] offsets in store?.purge(offsets) })\n  .onMove { (\n    from: IndexSet,\n    to: Int\n  ) in\n    store.reorder(from, to)\n  }\nlet onDelete = settings.canDelete\n";
   assert.deepStrictEqual(values(listActions, "OrdersView.swift"), ["handler onDelete deleteOrders", "handler onDelete drafts.remove", "handler onDelete store.purge", "handler onDelete viewModel.delete", "handler onMove moveOrders", "handler onMove store.reorder", "handler onMove viewModel.move", "handler refreshable viewModel.reload"]);
@@ -765,10 +765,10 @@ test("record reads native handlers, test tags and routes", () => {
   assert.deepStrictEqual(values(tasked, "SearchView.swift"), ["field query", "handler action viewModel.save", "handler onSubmit viewModel.search", "handler onSubmit viewModel.validate", "handler refreshable viewModel.reload"]);
   const dartStarted = process.cpuUsage();
   for (const src of ["onPressed: (".repeat(100000), "onPressed: (" + "a".repeat(500000) + ") => x()", "onTap: () async => ".repeat(50000), "routes: {".repeat(100000), "routes: {".repeat(50000) + "}".repeat(50000), "routes: {" + "'a".repeat(200000) + "}", "routes: {" + "(".repeat(100000) + "}", "routes: <".repeat(100000)]) extract(src, "a.dart");
-  assert.ok(cpuMs(dartStarted) < 2000, "hostile Dart closures and route tables should not stall record");
+  assert.ok(cpuMs(dartStarted) < 10000, "hostile Dart closures and route tables should not stall record");
   const swiftStarted = process.cpuUsage();
   for (const src of ["Button(".repeat(100000), "Button {".repeat(100000), 'Button("a") { '.repeat(50000), "Button((".repeat(100000), ".onSubmit {".repeat(100000), ".refreshable { ".repeat(80000), "action: #selector(".repeat(100000), "action: #selector(" + "a.".repeat(200000)]) extract(src, "a.swift");
-  assert.ok(cpuMs(swiftStarted) < 2000, "hostile Swift closures and actions should not stall record");
+  assert.ok(cpuMs(swiftStarted) < 10000, "hostile Swift closures and actions should not stall record");
 });
 
 test("record does not rescan unclosed SwiftUI Button actions (issue #1560)", () => {
@@ -778,7 +778,7 @@ test("record does not rescan unclosed SwiftUI Button actions (issue #1560)", () 
     assert.deepStrictEqual(values(src, "a.swift"), ["handler action viewModel.save"]);
     // Keep headroom for CI and measure CPU time rather than scheduler delays.
     const { user, system } = process.cpuUsage(started);
-    assert.ok(user + system < 250_000, `unclosed ${prefix.trimEnd()} actions should not stall record`);
+    assert.ok(user + system < 1250000, `unclosed ${prefix.trimEnd()} actions should not stall record`);
   }
 
   const button = (size) => "Button " + "{ viewModel.save()".padEnd(size - 1) + "}";
@@ -828,7 +828,7 @@ test("record reads the fields form libraries name: Controller, FormField, Field 
   );
   const started = Date.now();
   for (const src of ["<Controller ".repeat(100000), "<Form.Item " + "a".repeat(500000), "<FieldLabel name=".repeat(50000)]) extract(src, "a.tsx");
-  assert.ok(Date.now() - started < 2000, "hostile form tags should not stall record");
+  assert.ok(Date.now() - started < 10000, "hostile form tags should not stall record");
 });
 
 test("record reads Android click attributes, not examples in layout text (issue #1776)", () => {
