@@ -1,0 +1,14 @@
+{
+  "name": "unslop",
+  "description": "Finds and fixes AI-looking UI in web and mobile apps: review, copy cleanup, full treatment, ready-made styles and a code detector",
+  "owner": {
+    "name": "David Wisniewski"
+  },
+  "plugins": [
+    {
+      "name": "unslop",
+      "source": "./",
+      "description": "Finds and fixes AI-looking UI in web and mobile apps: review, copy cleanup, full treatment, ready-made styles and a code detector"
+    }
+  ]
+}

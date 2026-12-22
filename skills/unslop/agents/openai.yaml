@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unslop"
+  short_description: "Review and fix AI-looking UI in web and mobile apps"
+  default_prompt: "Use $unslop to review this app's main screens."
