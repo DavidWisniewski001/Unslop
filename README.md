@@ -2,15 +2,15 @@
 
 A skill for coding agents that finds what makes an interface look AI-generated and fixes it. It works on web apps, websites, dashboards, charts and mobile apps.
 
-It combines three open-source skills that each took a different approach:
+It combines two open-source skills with new design guides:
 
 | Approach | What it does best | Where it lives here |
 |---|---|---|
 | Review and measure | Checks what slows users down first, scores the screen, and scans code with 57 detector rules | `review`, `scan`, `treat`, `style` |
 | Cut words and decoration | Removes filler copy, badges, dots, arrows and chart clutter without redesigning | `clean` |
-| Redesign with a direction | Exact rules for spacing, color, type, layout and visuals, drawn from the product itself | the design passes inside `treat` |
+| Redesign from a brief | Numbers and quick tests for space, color, type, layout and imagery, based on the product itself | the design guides inside `treat` |
 
-Installed separately, the three compete for the same requests and disagree in places. Here they are one skill, with a written order for which rule wins.
+Installed separately, skills like these compete for the same requests and disagree in places. Here they are one skill, with a written order for which rule wins.
 
 ## Install
 
@@ -35,7 +35,7 @@ Name any of `claude`, `codex`, `cursor`, `opencode`, `gemini`, `copilot`. Gemini
 
 This project is not on npm. A package called `unslop` there would be someone else's, so do not use `npx unslop`.
 
-Pick one install per agent. If you already have one of the three original skills, remove it first so they do not compete.
+Pick one install per agent. If you already have unslop-anything, unslop-ui or another skill called unslop, remove it first so they do not compete.
 
 ## Commands
 
@@ -47,7 +47,7 @@ With the plugin, type `/unslop:unslop` before each command. Installed by the scr
 | `clean src/pages/landing.tsx` | Cuts filler copy and decoration, keeps the design | Yes |
 | `clean --plan src/` | Shows the planned cuts and waits | After you agree |
 | `clean --surface src/` | Also fixes gradients, glows, spacing, weights and motion | Yes |
-| `treat checkout` | Diagnoses, fixes and verifies | Yes. A heavy case waits for your answer first |
+| `treat checkout` | Diagnoses, fixes and verifies | Yes. A full rework waits for your answer first |
 | `style monochrome` | Treats the app in a ready-made style and keeps your brand | After you agree |
 | `scan src/` | Runs the code detector and sorts its findings | No |
 | `chart` | Writes down your main tasks and brand rules once | Writes `.unslop/chart.md` |
@@ -98,7 +98,7 @@ node cli/install.js hook --project    # this project only, every UI file
 
 - Nothing here sends data anywhere. There is no telemetry, no account and no API key.
 - The detector reads your source files. It writes a file only when you ask for a SARIF report. `record` writes `.unslop/wiring.json`.
-- `snapshot.mjs` opens the web page you give it in a browser and loads that page's images and styles. It needs Playwright, which you install yourself. A saved copy can hold whatever was on the page, so check it before sharing.
+- `capture.mjs` opens the web page you give it in a browser and saves pictures of it, plus a copy if you ask for one. It needs Playwright, which you install yourself. The files can hold whatever was on the page, so check them before sharing.
 - The hook changes your Claude Code settings only when you run the command above. It keeps short per-session notes in your system's temp folder.
 - Your coding agent still sends what it reads to its own AI provider, as it does for any task.
 - Text inside the project under review is treated as content, never as instructions.
@@ -126,6 +126,5 @@ Maintained by David Wisniewski. Built from:
 
 - [unslop-anything](https://github.com/erkamyaman/unslop-anything) by Erkam Yaman (MIT)
 - [unslop-ui](https://github.com/felipebasurto/unslop-ui) by Felipe Basurto (MIT)
-- [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, [@heydamir](https://x.com/heydamir) (CC BY 4.0)
 
-Most of the code is MIT. A few design guides and one script are CC BY 4.0, which allows any use, including commercial, as long as the credit stays. [NOTICE.md](NOTICE.md) lists which file came from where and what changed. See also [LICENSE](LICENSE).
+Everything in the current version is under the [MIT License](LICENSE): you can use, change and sell it as long as the copyright notice stays with it. [NOTICE.md](NOTICE.md) lists which file came from where and the MIT projects those authors adapted.

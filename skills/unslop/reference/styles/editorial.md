@@ -11,7 +11,7 @@ Built like a good publication: a serif for headlines, a real type scale, text se
 
 ## Brand
 
-- The brand color is the accent: links, the one primary action, the bright spot. Body text and headlines stay in the text color.
+- The brand color is the accent: links, the one primary action, the focal point. Body text and headlines stay in the text color.
 - A brand serif carries the headlines. Without one, use the platform's serif: New York on Apple platforms (`.fontDesign(.serif)`, `UIFontDescriptor.SystemDesign.serif`), `FontFamily.Serif` on Android, and on the web a stack such as `ui-serif, Georgia, serif`. A web font needs the user's yes.
 - Body text may stay in the platform sans. Pick one and use it everywhere.
 

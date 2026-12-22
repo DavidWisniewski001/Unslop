@@ -22,7 +22,7 @@ Material 3, Google's design system for Android, sometimes called Material You. C
 | Role | Used for |
 |---|---|
 | `primary`, `onPrimary` | The one filled primary action, selected states |
-| `primaryContainer`, `onPrimaryContainer` | The FAB, a selected chip, the bright spot |
+| `primaryContainer`, `onPrimaryContainer` | The FAB, a selected chip, the focal point |
 | `secondaryContainer`, `onSecondaryContainer` | Tonal buttons, the active indicator in the navigation bar |
 | `tertiary`, `tertiaryContainer` | A second hue for contrast with primary, only where the content needs it |
 | `surface`, `onSurface`, `onSurfaceVariant` | The page, body text, secondary text |

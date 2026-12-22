@@ -60,7 +60,7 @@ Status colors are for status. If nothing on screen is failing, late, or done, no
 - Left-align, and align numbers on the decimal or the right edge.
 - Put real state in words next to the color: "Failed", "3 days late".
 - Keyboard shortcuts on the web for the top tasks, shown in a monospace hint.
-- One bright spot from the direction gets the accent at full strength; everything else stays gray.
+- The focal point from the brief gets the accent at full strength; everything else stays gray.
 
 ## Don't
 
@@ -85,5 +85,5 @@ Write both under Accepted in the chart with the date. Every other tell in sectio
 - Count the colors: every non-gray pixel is the accent, a status, or the content's own (a photo, a chart series).
 - Count the containers: fewer than before. No card per row.
 - Light and dark, 200% zoom on the web, the largest text size on mobile; nothing clips at the denser sizes.
-- Cover the logo. If the screen could be any product's dashboard, move the product's content up and make the bright spot bigger.
+- Cover the logo. If the screen could be any product's dashboard, move the product's content up and make the focal point bigger.
 - Run the detector on the changed files. `status-dot`, `tracked-caps-label`, `nested-cards`, and `icon-tile` must not fire.

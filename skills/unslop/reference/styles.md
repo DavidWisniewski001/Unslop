@@ -22,15 +22,15 @@ An unknown name, or `style` with no name: print the table above and ask which on
 
 ## How a style is applied
 
-`style <name> [screens]` is `treat` with the style as part of the direction. Run every step of `treat`, with these changes:
+`style <name> [screens]` is `treat` with the style as part of the brief. Run every step of `treat`, with these changes:
 
 1. **Step 1, the chart.** If the chart already names a style for this platform and it is a different one, say so and ask before replacing it.
 2. **Step 2, the platform.** Check the style against the platforms in the scope (see Platforms below) before planning anything.
-3. **Step 9, the direction.** Write the five lines from [treatment.md](treatment.md). Product, Use, the bright spot, and the signature still come from the product. Character comes from the style and the brand together. Under the five lines, list the tokens the style will change and the files they live in. Wait for the user's answer, as in any heavy case.
-4. **Step 10, the source.** Tokens first, because a style is mostly tokens: color roles, type scale, radius, elevation, spacing. Then shared components. Then the scoped screens. Changing a token changes every screen that uses it; say that in the direction, and list the screens outside the scope that will look different.
+3. **Step 9, the brief.** Write the brief from [treatment.md](treatment.md). Voice comes from the style and the brand together; every other line still comes from the product. Under it, list the tokens the style will change and the files they live in. Wait for the user's answer, as in any rework.
+4. **Step 10, the source.** Tokens first, because a style is mostly tokens: color roles, type scale, radius, elevation, spacing. Then shared components. Then the scoped screens. Changing a token changes every screen that uses it; say that in the brief, and list the screens outside the scope that will look different.
 5. **Step 12, the record.** Write `Style:` in the chart's Brand section, and the style's waivers under Accepted, with the date. If there is no chart, create `.unslop/chart.md` in the format [chart.md](chart.md) gives, with what you already know (stack, platforms, brand, the style and its waivers), and leave the rest for `chart`. See [chart.md](chart.md).
 
-The triage in [treatment.md](treatment.md) still runs, but a style is a change the user asked for: a healthy screen still gets the style. Friction and truth findings are still fixed first. A style never hides a broken task path behind a new look.
+Sizing the job in [treatment.md](treatment.md) still applies, but a style is a change the user asked for: a screen you would otherwise leave still gets it. Friction and truth findings are still fixed first. A style never hides a broken task path behind a new look.
 
 ## The brand stays
 
@@ -53,7 +53,7 @@ A style sets the system around the brand. It never replaces it.
 - Waive the floor in [treatment.md](treatment.md). Targets, contrast, text scaling, focus, and states hold in every style.
 - Move, remove, or redefine a frequently used control, or change the navigation structure, without asking.
 - Add a dependency or a font without asking. Use the platform's own type, and the project's components and theming.
-- Pass the self-check by itself. Cover the logo: a screen in a style must still look like this product, because its content, nouns, bright spot, and signature are this product's. Two apps in the same style should differ in everything but the system.
+- Pass the self-check by itself. Cover the logo: a screen in a style must still look like this product, because its content, nouns, focal point, and house detail are this product's. Two apps in the same style should differ in everything but the system.
 
 ## Adding a style
 

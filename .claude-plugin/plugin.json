@@ -1,6 +1,6 @@
 {
   "name": "unslop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Finds and fixes AI-looking UI in web and mobile apps: review, copy cleanup, full treatment, ready-made styles and a code detector",
   "author": {
     "name": "David Wisniewski",
@@ -8,7 +8,7 @@
   },
   "homepage": "https://github.com/DavidWisniewski001/Unslop",
   "repository": "https://github.com/DavidWisniewski001/Unslop",
-  "license": "MIT AND CC-BY-4.0",
+  "license": "MIT",
   "keywords": [
     "design",
     "ui",

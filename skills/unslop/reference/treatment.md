@@ -1,50 +1,51 @@
 # Treatment
 
-Read this before the first edit. The diagnosis says what is wrong. This says how to fix it without making a different mess.
+The report names the problems. This guide covers the repair: how big it should be, what to agree on beforehand, and what order to work in.
 
-The triage, the direction, and the pass order are adapted from [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed CC BY 4.0. The neighbor test, the waivers, and the fresh-context reviewer are adapted from [Hallmark](https://github.com/Nutlope/hallmark) (MIT). The fix-cost ladder and the high-on-sight list in [report.md](report.md) are adapted from [idnd](https://github.com/agnogad/i-dont-know-design) (MIT).
+The neighbor test, the waivers, and the fresh-context reviewer are adapted from [Hallmark](https://github.com/Nutlope/hallmark) (MIT). The fix-cost ladder and the high-on-sight list in [report.md](report.md) are adapted from [idnd](https://github.com/agnogad/i-dont-know-design) (MIT).
 
-## How much to change
+## Size the job
 
-Read the diagnosis honestly and call the case before you plan anything.
+Pick one of three sizes from the report, and state it before editing.
 
-- **Heavy.** Generated tells across color, type, icons, copy, and layout, or a Task path or Truth score of 2 or less. Run the full treatment: direction, then every pass.
-- **Light.** A screen that is mostly designed, with a few tells left. Fix only the findings. Keep the palette, type, layout, and visuals. Bigger ideas go in the report as suggestions, not changes.
-- **Healthy.** Say so plainly. Offer two or three small refinements with exact values, and apply them only if the user agrees. Never change a good screen just to make it different.
+| Size | When | What you may touch |
+|---|---|---|
+| **Rework** | Task path or Truth scored 0 to 2, or generated tells turn up in four or more areas of the screen | Everything in scope, after the user accepts a brief |
+| **Repair** | The design holds together and the report lists separate faults | Only what the listed findings need. Other ideas are offered in the report |
+| **Leave** | No critical or noticeable finding | Nothing yet. Offer up to three refinements, each with the exact old and new value |
 
-## Direction
+If you hesitate between two sizes, take the smaller one.
 
-For a heavy case, write five short lines before touching anything, derived from what the product does and who uses it, never from what is in fashion. Show them with the diagnosis and wait for the user's answer, because changing direction later means redoing everything. Skip the wait only when the user already said to go ahead.
+## Agree on a brief
 
-- **Product.** What it does and for whom, in one plain sentence.
-- **Use.** Where and how people use it: one-handed on a train, at a desk all day, in a kitchen with wet hands, once a month at tax time. This sets density, target sizes, and contrast.
-- **Character.** Two or three concrete words, such as "exact, calm, a little dry" or "quick, friendly, loud". Clean, modern, sleek, minimal, and premium are not allowed: they describe every template.
-- **The bright spot.** The one or two places where the screen gets color and care, chosen from the content: the zone that needs attention, the chart that answers the question, the photo of the dish. Everything else stays quiet.
-- **Signature.** One small detail only this product would have, used consistently. One, not five.
+A rework starts with a brief the user can accept or correct in a minute. Take every answer from the code, the content and what the user told you. A line that would fit a competitor's product needs another try.
 
-If the product has a real brand, the direction is built around it. In a light case, the direction is the existing brand; do not write a new one. When the user picked a style, the style supplies the character and the token system, and the product still supplies everything else; see [styles.md](styles.md).
+1. **Who and where.** The person, the task, and the conditions: a warehouse with gloves on, a quiet office at month end. Say what that means for density, target size and contrast.
+2. **Voice.** How this product should come across, in adjectives that rule something out. "Blunt" and "patient" do. "Modern" and "elegant" do not.
+3. **The focal point.** The piece of real content that gets the most color, size and effort, and what steps back to make room.
+4. **The house detail.** A recurring touch that belongs to this subject, such as a ruler edge in a measuring app or a stamped date in a customs tool. Skip it when nothing honest comes to mind.
+5. **What stays.** Brand elements, habits and layouts that must survive.
+
+Send it with the report and hold all edits until the user replies. If they have already told you to go ahead, state the brief and continue. An existing brand fills in most of these lines. With a chosen style, the style fills in Voice and the tokens, and the rest still comes from the product; see [styles.md](styles.md).
+
+A repair needs no brief: the design that is there already is the brief.
 
 ## Order of work
 
 Before the first edit, record the wiring: `node <skill-dir>/scripts/record.js <paths>`. After the last one, `record.js --check` lists any link, field, handler, test id, route, or file that went missing.
 
-1. Tokens: color roles, type scale, spacing scale, radius, elevation, motion.
-2. Shared components: buttons, list rows, cards, headers, empty and error states.
-3. Screens, in the order of the findings: Critical, then Noticeable, then Minor.
-4. Ask first items only after the user answers.
+Work from the source outward. Change shared tokens, then shared components, then single screens, taking Critical findings before Noticeable and Minor ones. Ask first items wait for their answer.
 
-For visual work on a web screen, [passes.md](passes.md) gives exact rules for each pass and [tokens.md](tokens.md) gives starting values. For the copy pass, use the rules in [clean.md](clean.md).
+On each screen, settle what decides the most first:
 
-For visual work on a screen, go in passes and finish each one across the whole screen before the next. Spacing first, because everything reads differently once the rhythm is right. Copy before type, because the length of a headline decides its size. Motion last, because it should fit a screen that already works without it.
+1. **Content and structure.** What is on the screen, in what order, and which action leads. Remove what has no job.
+2. **Words.** Use [clean.md](clean.md). Edit a string where it is defined, such as the translation file, the CMS entry or the prop default, and say only what the code shows the product does. The final words set the sizes that follow.
+3. **Space and type.** Grouping, alignment, one scale, two weights.
+4. **Color and icons.** Roles instead of raw values, one accent, one icon set, no emoji.
+5. **States.** Focus, pressed, loading, empty, error and offline, with corners that nest.
+6. **Motion.** Keep the parts that explain a change.
 
-1. Spacing: one small scale, related things closer than unrelated ones, rows of one kind the same height
-2. Color: semantic roles, one accent, color only where it means something
-3. Icons: one set, one size, one stroke, the text color; emoji and decorative icons go
-4. Copy: the product's nouns and verbs, errors with a cause and a next step, no hype, no invented claims. Change a string in the file it comes from (a translation file, a CMS entry, a prop default), not in the rendered component, and say only what the code shows the product does
-5. Type: platform styles or one scale, two weights, sentence case, tabular figures for numbers
-6. Layout: content first, native structure, one primary action
-7. Details: states, radius that nests, focus, pressed, empty, error, offline
-8. Motion: what explains a change stays, what loops or decorates goes
+Compare a screenshot with the one before after each step, so a step that made things worse is undone at once. For web screens, [web-design.md](web-design.md) has numbers and a quick test for each topic.
 
 ## Rules of the fix
 
@@ -69,7 +70,7 @@ A treated screen gets its character from the product, not from a style:
 - **Content first.** The thing the user came for, their orders, their zones, their messages, gets the most space and the strongest type. Chrome, greetings, and section labels get less. If the after shows less real content than the before, look again.
 - **The product's own nouns.** Headers name what is there ("Kitchen lights", "Due this week"), not a dashboard category ("Overview", "Quick actions").
 - **Color with a job.** Keep the brand color. Give color to state and meaning (selected, overdue, offline, destructive), not to decoration. If the product has no brand color, ask before inventing one.
-- **Quiet chrome, one bright spot.** Navigation, buttons, and labels stay quiet; the bright spot from the direction carries the color and the care.
+- **Quiet chrome, one focal point.** Navigation, buttons, and labels stay quiet; the focal point from the brief carries the color and the effort.
 - **Hierarchy from type and space first.** Size, weight, and grouping before containers, borders, and tints. A list is usually better than a stack of cards.
 - **Native over bespoke.** A system list, sheet, or tab bar, or on the web a real button, link, dialog, and select, styled with the brand, beats a hand-built imitation.
 - **Density that fits the use.** A tool used many times a day can be dense. Generous whitespace is a choice for a reason, not a default.

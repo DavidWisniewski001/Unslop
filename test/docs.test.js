@@ -77,8 +77,8 @@ test("style reads styles.md before step 1 and records itself when there is no ch
 
 test("the report format drops the Score line for scan, and treat waits only where it says", () => {
   assert.match(reportMd, /A `scan` is not scored: leave out the Score line\./);
-  assert.match(skillMd, /For light, say which findings you will fix and go ahead/);
-  assert.match(skillMd, /For healthy, say so, offer the small refinements, and stop unless the user agrees/);
+  assert.match(skillMd, /For a repair, say which findings you will fix and start/);
+  assert.match(skillMd, /offer the refinements, and stop unless the user picks one/);
   assert.match(skillMd, /once step 9 allows an edit/);
 });
 

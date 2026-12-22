@@ -1,12 +1,10 @@
 # Right to left
 
-For fonts, digits, punctuation and wording in each script, read [rtl-scripts.md](rtl-scripts.md) as well. Read this first when a screen is in Arabic, Persian, Urdu, or Hebrew, or is meant to be. Where it disagrees with a treatment pass, this file wins: a mirrored layout that reads correctly beats any visual fix.
-
-The idea of a separate right-to-left guide comes from [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed CC BY 4.0. The text here is our own.
+For fonts, digits, dates and wording in each script, read [rtl-type.md](rtl-type.md) as well. Read this first when a screen is in Arabic, Persian, Urdu, or Hebrew, or is meant to be. Where it disagrees with a treatment pass, this file wins: a mirrored layout that reads correctly beats any visual fix.
 
 ## Set the direction once
 
-- The root element carries `dir="rtl"` and the right `lang` (`ar`, `fa`, `ur`, `he`). On native, use the platform's layout direction: SwiftUI and UIKit follow the language, Compose follows `LocalLayoutDirection`, Flutter follows `Directionality`, React Native follows `I18nManager`.
+- Set `dir="rtl"` on the root element, with a matching `lang` (`ar`, `fa`, `ur`, `he`). On native, use the platform's layout direction: SwiftUI and UIKit follow the language, Compose follows `LocalLayoutDirection`, Flutter follows `Directionality`, React Native follows `I18nManager`.
 - A product that switches language sets `dir` from the language, not from a setting the user has to find.
 - Never fake right to left with `text-align: right` on a left-to-right page. Lists, tables, forms, and focus order stay backwards.
 
@@ -27,7 +25,7 @@ When a value must differ by direction, use the `rtl:` and `ltr:` variants or `:d
 
 ## Mirror what points, keep what does not
 
-- Mirror: back and forward arrows, chevrons in lists and breadcrumbs, a progress bar's fill, a slider's track, a timeline, the sidebar's side, the position of the close button.
+- Mirror: arrows for back and next, list and breadcrumb chevrons, a progress bar's fill, a slider's track, a timeline, the sidebar's side, the position of the close button.
 - Keep: media controls (play, rewind), clocks, a checkmark, a phone or a camera, charts whose x axis is time (keep time running left to right unless the product's users expect otherwise; ask), logos, and photographs.
 - An icon that holds text or a hand (a pen, a "send" plane) follows the platform's own set. SF Symbols and Material Symbols already ship the mirrored forms.
 
@@ -35,8 +33,8 @@ When a value must differ by direction, use the `rtl:` and `ltr:` variants or `:d
 
 - Letter spacing is 0 on Arabic script. Spacing breaks the joins between letters, so an uppercase-label style carried over from the Latin design is a bug here, not a taste call.
 - Arabic has no italic and no capitals. Emphasis comes from weight or size. A synthesized slant or a fake bold from a Latin font is a tell.
-- Pick a family drawn for the script, with real weights, and load it. A Latin face falling back to whatever the system has gives two typefaces on one line. A family nobody chose, on every screen, is the same default problem as Inter on a Latin site.
-- Arabic needs more line height than Latin: about 1.6 to 1.8 for body text and 1.3 to 1.4 for headings, or the dots and vowel marks clip.
+- Load a typeface designed for the script that ships every weight you use. A Latin face falling back to whatever the system has gives two typefaces on one line. A family nobody chose, on every screen, is the same default problem as Inter on a Latin site.
+- Dots and vowel marks clip at Latin line heights. Start near 1.7 for body text and 1.35 for headings.
 - Do not shrink Arabic to match a Latin cap height. It reads small at the same font size.
 
 ## Numbers and mixed text
